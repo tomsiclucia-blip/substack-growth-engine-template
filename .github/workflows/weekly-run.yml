@@ -1,0 +1,78 @@
+name: Weekly pipeline run
+
+on:
+  # Automated schedule DISABLED 2026-06-18. GitHub Actions' IP is blocked by
+  # Substack (HTTP 403 on ownProfile/profileForSlug), so every scheduled run
+  # fetched competitors + own-notes blind. Run the pipeline locally instead
+  # (residential IP reaches Substack, no 60s timeout). This workflow is kept as
+  # manual-dispatch only, for dry-run / CI plumbing tests.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (stubs Claude calls, no tokens spent)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install app dependencies
+        run: npm install
+        working-directory: app
+
+      - name: Install scripts dependencies
+        run: npm install
+        working-directory: scripts
+
+      - name: Run pipeline
+        # github.event.schedule holds the exact cron string that fired. The two
+        # catch-up crons run the script with --catch-up, which no-ops if a
+        # non-failed run already exists for today (no tokens spent).
+        run: |
+          SCHEDULE='${{ github.event.schedule }}'
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/run-pipeline.js --dry-run
+          elif [ "$SCHEDULE" = "0 17 * * 3" ] || [ "$SCHEDULE" = "0 18 * * 3" ]; then
+            node scripts/run-pipeline.js --catch-up
+          else
+            node scripts/run-pipeline.js
+          fi
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          API_SECRET_KEY: ${{ secrets.API_SECRET_KEY }}
+          SUBSTACK_COOKIE: ${{ secrets.SUBSTACK_COOKIE }}
+          GOOGLE_DRIVE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_OAUTH_CLIENT_ID }}
+          GOOGLE_DRIVE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          RESEND_TO: ${{ secrets.RESEND_TO }}
+          OPERATOR_HANDLE: ${{ secrets.OPERATOR_HANDLE }}
+          OPERATOR_PUB_ID: ${{ secrets.OPERATOR_PUB_ID }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          # Optional config overrides (leave blank to use defaults)
+          NOTES_PER_DAY: ${{ secrets.NOTES_PER_DAY }}
+          DAYS_PER_BATCH: ${{ secrets.DAYS_PER_BATCH }}
+          TIMEZONE: ${{ secrets.TIMEZONE }}
+          MIX_ARTICLE_PCT: ${{ secrets.MIX_ARTICLE_PCT }}
+          MIX_EVERGREENS_PCT: ${{ secrets.MIX_EVERGREENS_PCT }}
+          MIX_COMPETITORS_PCT: ${{ secrets.MIX_COMPETITORS_PCT }}
+          MIX_COMMUNITY_PCT: ${{ secrets.MIX_COMMUNITY_PCT }}
+          GOOGLE_DRIVE_ARTICLE_FOLDER: ${{ secrets.GOOGLE_DRIVE_ARTICLE_FOLDER }}

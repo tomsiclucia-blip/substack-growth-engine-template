@@ -1,0 +1,45 @@
+name: Connection check (free)
+
+# Free diagnostic. Runs ONLY scripts/check-connections.js (no pipeline, no
+# Claude beyond a ~$0.00001 Haiku ping, no notes generated). Use it to confirm
+# whether Substack / Supabase / Drive / Resend reach from GitHub's servers
+# BEFORE spending money on a real pipeline run. Manual trigger only.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install app dependencies
+        run: npm install
+        working-directory: app
+
+      - name: Install scripts dependencies
+        run: npm install
+        working-directory: scripts
+
+      - name: Run connection check
+        run: node scripts/check-connections.js
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUBSTACK_COOKIE: ${{ secrets.SUBSTACK_COOKIE }}
+          OPERATOR_HANDLE: ${{ secrets.OPERATOR_HANDLE }}
+          GOOGLE_DRIVE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_OAUTH_CLIENT_ID }}
+          GOOGLE_DRIVE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_ARTICLE_FOLDER: ${{ secrets.GOOGLE_DRIVE_ARTICLE_FOLDER }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          RESEND_TO: ${{ secrets.RESEND_TO }}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/pipeline/run",
+      "schedule": "0 19 * * 3"
+    }
+  ],
+  "functions": {
+    "app/pages/api/pipeline/run.js": { "maxDuration": 300 },
+    "app/pages/api/agents/write.js": { "maxDuration": 300 },
+    "app/pages/api/agents/analyze-competitors.js": { "maxDuration": 300 }
+  }
+}

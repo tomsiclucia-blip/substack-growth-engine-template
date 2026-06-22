@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "pages/api/pipeline/run.js": { "maxDuration": 300 }
+  }
+}

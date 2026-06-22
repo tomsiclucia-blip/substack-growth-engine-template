@@ -1,0 +1,26 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env.local
+.env*.local
+.DS_Store
+*.log
+
+# Empty stub directories from initial scaffold (May 2026)
+# These predate this project but are preserved.
+# Ignore their contents so they stay tidy.
+/apps/*
+!/apps/.gitkeep
+/data/*
+!/data/.gitkeep
+/docs/*
+!/docs/.gitkeep
+/packages/*
+!/packages/.gitkeep
+/prompts/*
+!/prompts/.gitkeep
+/scripts/.gitkeep
+
+# Personal Claude Code settings (permissions allowlist) — not shared
+.claude/settings.local.json
