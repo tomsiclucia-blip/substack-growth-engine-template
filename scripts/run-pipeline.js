@@ -367,7 +367,7 @@ async function agentLearn(lastRun) {
   const userInput = [
     `## brief_md\n${lastRun.brief_md || '(missing)'}`, '',
     '## notes_with_actuals', JSON.stringify(matched, null, 2), '',
-    '## edited_notes (Claude original vs the writer's published version - only notes that changed)',
+    '## edited_notes (Claude original vs the writer\'s published version - only notes that changed)',
     edited_notes.length ? JSON.stringify(edited_notes, null, 2) : '(none - every note was published unchanged this week)', '',
     '## prior_voice_corrections_md (the rolling doc to accumulate onto)',
     prior_voice_corrections_md || '(none yet — this is the first week with edit data)',

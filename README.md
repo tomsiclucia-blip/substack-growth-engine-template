@@ -146,3 +146,26 @@ A real run spends roughly $0.60 to $0.70 in Claude tokens. The repo ships with a
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+## About the author
+
+<table>
+<tr>
+<td width="130" valign="top">
+<img src="assets/branding/lucija-photo.png" alt="Lucija Tomšić" width="110">
+</td>
+<td valign="top">
+
+**Lucija Tomšić**
+
+I'm a solopreneur teaching non-technical people how to actually use AI. A truth machine, not a hype machine. brisk. is the brand: fast action, results, plain English, no fluff.
+
+[brisk.vision](https://brisk.vision) &nbsp;|&nbsp; [LinkedIn](https://www.linkedin.com/in/lucijatomsic) &nbsp;|&nbsp; [Newsletter](https://lucijatomsic.substack.com)
+
+</td>
+</tr>
+</table>
+
+I built this engine to draft my own weekly Substack Notes, then stripped out my voice and open-sourced it as a template. Make it yours.

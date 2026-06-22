@@ -146,7 +146,7 @@ export default async function handler(req, res) {
       '## stats',
       JSON.stringify(stats, null, 2),
       '',
-      '## edited_notes (Claude original vs the writer's published version - only notes that changed)',
+      '## edited_notes (Claude original vs the writer\'s published version - only notes that changed)',
       edited_notes.length ? JSON.stringify(edited_notes, null, 2) : '(none - every note was published unchanged this week)',
       '',
       '## prior_voice_corrections_md (the rolling doc to accumulate onto)',
