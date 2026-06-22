@@ -10,7 +10,7 @@
 
 ---
 
-A single-operator engine. Each week it reads your latest article, studies your competitors and your own past performance, drafts 35 finished Notes (5 a day for 7 days), and emails you a dashboard to review. You edit what you want, approve, and it hands the CSV to the sibling [`substack-scheduler`](https://github.com/your-username/substack-scheduler), which pushes to Substack at the scheduled times.
+A single-operator engine. Each week it reads your latest article, studies your competitors and your own past performance, drafts 35 finished Notes (5 a day for 7 days), and emails you a dashboard to review. You edit what you want, approve, and it hands the CSV to the sibling [`substack-scheduler`](https://github.com/tomsiclucia-blip/substack-scheduler-template), which pushes to Substack at the scheduled times.
 
 This repo generates and hands off. It does not post to Substack itself - the scheduler does.
 
@@ -137,7 +137,7 @@ The prompts in `app/prompts/` are the heart of it. `note-writing.md` is the mast
 
 ## A note on the scheduler
 
-The "Approve and push" button hands the CSV to a sibling project, [`substack-scheduler`](https://github.com/your-username/substack-scheduler), which is what actually posts to Substack. It is optional - if you do not set `SCHEDULER_URL`, use **Just download CSV** and import the file yourself. The scheduler hits Substack's internal API with a captured cookie; the engine sits one level up and only generates and hands off.
+The "Approve and push" button hands the CSV to a sibling project, [`substack-scheduler`](https://github.com/tomsiclucia-blip/substack-scheduler-template), which is what actually posts to Substack. It is optional - if you do not set `SCHEDULER_URL`, use **Just download CSV** and import the file yourself. The scheduler hits Substack's internal API with a captured cookie; the engine sits one level up and only generates and hands off.
 
 ## Cost and safety
 

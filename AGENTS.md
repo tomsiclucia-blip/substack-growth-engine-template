@@ -10,7 +10,7 @@ Cross-tool instructions for AI coding agents working on this repo.
 
 A single-operator engine that drafts and schedules a week of Substack Notes every Thursday after the operator publishes the weekly article.
 
-Pipeline produces a CSV in the exact shape consumed by the sibling repo `substack-scheduler` (`<your-username>/substack-scheduler`). On approval, the engine can send that CSV to the scheduler and ask the scheduler to push it to Substack via the captured-cookie API call. **This engine does NOT push to Substack directly**; the scheduler does.
+Pipeline produces a CSV in the exact shape consumed by the sibling repo `substack-scheduler` (`tomsiclucia-blip/substack-scheduler-template`). On approval, the engine can send that CSV to the scheduler and ask the scheduler to push it to Substack via the captured-cookie API call. **This engine does NOT push to Substack directly**; the scheduler does.
 
 No multi-user. No login. Single `x-api-key` header guards the API; Vercel cron uses `CRON_SECRET` Bearer auth.
 
